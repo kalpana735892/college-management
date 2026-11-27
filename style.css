@@ -1,115 +1,230 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 body {
-    background: #f4f6fb;
-    color: #263248;
+    background: #f5f7fc;
+    color: #202b43;
 }
 
+/* Sidebar */
 .sidebar {
-    width: 240px;
+    width: 250px;
     height: 100vh;
     background: #172554;
     position: fixed;
-    padding: 25px 18px;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    overflow-y: auto;
 }
 
 .sidebar h2 {
     color: white;
-    margin-bottom: 40px;
+    font-size: 23px;
+    margin-bottom: 45px;
+    padding-left: 10px;
 }
 
 .sidebar a {
     display: block;
-    color: #dbeafe;
     text-decoration: none;
+    color: #b9c8e8;
     padding: 15px;
     margin-bottom: 10px;
-    border-radius: 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
 }
 
-.sidebar a:hover {
-    background: #2563eb;
+.sidebar a:hover,
+.sidebar a:focus {
+    background: #3156bb;
     color: white;
 }
 
+/* Main Content */
 .main {
-    margin-left: 240px;
-    padding: 35px;
+    margin-left: 250px;
+    padding: 35px 40px;
 }
 
-.main h1 {
+.main > h1 {
+    font-size: 28px;
+    font-weight: 800;
     margin-bottom: 10px;
 }
 
-section {
-    background: white;
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
+.main > p {
+    color: #8290a8;
+    margin-bottom: 30px;
+    font-size: 14px;
 }
 
+/* Sections */
+section {
+    background: white;
+    padding: 28px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(30, 50, 90, 0.05);
+}
+
+section h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+/* Dashboard Cards */
 .cards {
-    display: flex;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
     margin-top: 20px;
 }
 
 .card {
-    background: #eff6ff;
+    background: linear-gradient(135deg, #eff6ff, #e0eaff);
     padding: 25px;
-    flex: 1;
-    border-radius: 10px;
-    color: #1e40af;
+    border-radius: 14px;
+    color: #3156bb;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #dce8ff;
 }
 
+.card h2 {
+    font-size: 32px;
+    margin-top: 15px;
+    margin-bottom: 0;
+    color: #172554;
+}
+
+/* Input Fields */
 input {
-    padding: 12px;
-    margin: 10px 5px 15px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    width: 220px;
+    max-width: 100%;
+    padding: 13px;
+    margin: 8px 8px 12px 0;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
 }
 
+input:focus {
+    border-color: #3156bb;
+    box-shadow: 0 0 0 3px #3156bb15;
+}
+
+/* Buttons */
 button {
-    background: #2563eb;
+    background: #3156bb;
     color: white;
-    padding: 12px 20px;
+    padding: 13px 20px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
+button:hover {
+    background: #172554;
+    transform: translateY(-1px);
+}
+
+/* Tables */
 table {
     width: 100%;
     margin-top: 20px;
     border-collapse: collapse;
-}
-
-th, td {
-    padding: 14px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
+    overflow: hidden;
 }
 
 th {
-    background: #eff6ff;
+    background: #f0f4fc;
+    color: #425477;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-@media(max-width:700px) {
+th, td {
+    padding: 16px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    color: #52617b;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+/* Section Text */
+section p {
+    color: #8290a8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
     .sidebar {
-        width: 150px;
+        width: 190px;
+        padding: 20px 12px;
     }
+
     .main {
-        margin-left: 150px;
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        margin: 3px;
+    }
+
+    .main {
+        margin-left: 0;
         padding: 15px;
     }
-    .cards {
-        flex-direction: column;
+
+    section {
+        padding: 16px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 450px;
     }
 }
