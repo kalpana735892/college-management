@@ -11,61 +11,159 @@
 
 <div class="sidebar">
     <h2>🎓 COLLEGE</h2>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#students">Student Details</a>
-    <a href="#marks">Marks Entry</a>
-    <a href="#attendance">Attendance</a>
-    <a href="#rank">Student Rank</a>
-    <a href="#reports">Reports</a>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#students">👨‍🎓 Student Details</a>
+    <a href="#marks">📝 Marks Entry</a>
+    <a href="#attendance">📋 Attendance</a>
+    <a href="#rank">🏆 Student Rank</a>
+    <a href="#reports">📊 Reports</a>
 </div>
 
 <div class="main">
-    <h1>College Management System</h1>
-    <p>Welcome to your college dashboard!</p>
 
+    <h1>College Management System</h1>
+    <p>Welcome back! Manage your college activities easily.</p>
+
+    <!-- DASHBOARD -->
     <section id="dashboard">
-        <h2>Dashboard</h2>
+        <h2>Dashboard Overview</h2>
+
         <div class="cards">
-            <div class="card">Total Students <h2 id="total">0</h2></div>
-            <div class="card">Attendance <h2>0%</h2></div>
-            <div class="card">Student Rank <h2>--</h2></div>
+            <div class="card">
+                Total Students
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="card">
+                Attendance
+                <h2 id="attendancePercentage">0%</h2>
+            </div>
+
+            <div class="card">
+                Student Rank
+                <h2>🏆</h2>
+            </div>
         </div>
     </section>
 
+    <!-- STUDENT DETAILS -->
     <section id="students">
         <h2>Student Details</h2>
-        <input id="name" placeholder="Student Name">
-        <input id="reg" placeholder="Register Number">
-        <button onclick="addStudent()">Add Student</button>
+
+        <input type="text" id="name" placeholder="Enter Student Name">
+        <input type="text" id="reg" placeholder="Register Number">
+
+        <button onclick="addStudent()">+ Add Student</button>
+
+        <br><br>
+
+        <input type="text"
+               id="searchStudent"
+               placeholder="Search Student..."
+               oninput="searchStudent()">
+
         <table>
             <thead>
-                <tr><th>Name</th><th>Register Number</th><th>Action</th></tr>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Register Number</th>
+                    <th>Marks</th>
+                    <th>Action</th>
+                </tr>
             </thead>
+
             <tbody id="studentTable"></tbody>
         </table>
     </section>
 
+    <!-- MARKS ENTRY -->
     <section id="marks">
         <h2>Marks Entry</h2>
-        <p>Marks management section</p>
+
+        <input type="text"
+               id="marksReg"
+               placeholder="Register Number">
+
+        <input type="number"
+               id="marksValue"
+               placeholder="Enter Marks"
+               min="0"
+               max="100">
+
+        <button onclick="enterMarks()">Save Marks</button>
     </section>
 
+    <!-- ATTENDANCE -->
     <section id="attendance">
-        <h2>Attendance</h2>
-        <p>Attendance management section</p>
+        <h2>Attendance Management</h2>
+
+        <input type="text"
+               id="attendanceReg"
+               placeholder="Register Number">
+
+        <select id="attendanceStatus">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button onclick="markAttendance()">Save Attendance</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Register Number</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTable"></tbody>
+        </table>
     </section>
 
+    <!-- STUDENT RANK -->
     <section id="rank">
-        <h2>Student Rank</h2>
-        <p>Student ranking section</p>
+        <h2>Student Rank List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Student Name</th>
+                    <th>Register Number</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+
+            <tbody id="rankTable"></tbody>
+        </table>
     </section>
 
+    <!-- REPORTS -->
     <section id="reports">
-        <h2>Reports</h2>
-        <p>Student reports section</p>
+        <h2>Student Reports</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Register Number</th>
+                    <th>Marks</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable"></tbody>
+        </table>
     </section>
+
+    <footer>
+        <p>© 2026 College Management System</p>
+    </footer>
+
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
