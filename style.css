@@ -22,29 +22,28 @@ body {
 .sidebar {
     width: 245px;
     height: 100vh;
-    background: #ffffff;
+    background: #172554;
     position: fixed;
     top: 0;
     left: 0;
     padding: 25px 16px;
     overflow-y: auto;
-    border-right: 1px solid #e8edf5;
     z-index: 100;
 }
 
 .sidebar h2 {
-    color: #263fba;
+    color: white;
     font-size: 22px;
     margin-bottom: 35px;
     padding: 5px 10px;
 }
 
 .sidebar h2 span {
-    color: #25304a;
+    color: #60a5fa;
 }
 
-.menu-title {
-    color: #9aa5b8;
+.sidebar .menu-title {
+    color: #91a3c8;
     font-size: 10px;
     font-weight: 700;
     padding: 10px;
@@ -54,24 +53,23 @@ body {
 .sidebar a {
     display: block;
     text-decoration: none;
-    color: #65718a;
+    color: #c2cce2;
     padding: 13px 14px;
     margin-bottom: 5px;
     border-radius: 8px;
     font-size: 13px;
-    font-weight: 500;
     transition: 0.3s;
 }
 
 .sidebar a:hover,
 .sidebar a.active {
-    background: #e9edff;
-    color: #3048c5;
+    background: #3156bb;
+    color: white;
 }
 
 .sidebar-bottom {
     margin-top: 30px;
-    border-top: 1px solid #edf0f5;
+    border-top: 1px solid #34456c;
     padding-top: 15px;
 }
 
@@ -83,12 +81,12 @@ body {
 
 /* TOPBAR */
 .topbar {
-    height: 75px;
+    min-height: 75px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: white;
-    padding: 0 25px;
+    padding: 12px 25px;
     margin: 0 -30px 25px;
     border-bottom: 1px solid #e9edf4;
 }
@@ -106,15 +104,15 @@ body {
     width: 200px;
     border: none;
     background: transparent;
-    outline: none;
     margin: 0;
     padding: 3px;
+    outline: none;
 }
 
 .profile {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 15px;
     font-size: 18px;
 }
 
@@ -130,7 +128,7 @@ body {
 }
 
 .avatar {
-    background: #3048c5;
+    background: #3156bb;
     color: white;
     width: 38px;
     height: 38px;
@@ -150,7 +148,6 @@ body {
 
 .page-heading h1 {
     font-size: 25px;
-    color: #202b43;
     margin-bottom: 7px;
 }
 
@@ -170,12 +167,11 @@ body {
 
 /* SECTIONS */
 section {
-    background: #ffffff;
+    background: white;
     padding: 25px;
-    margin-top: 22px;
-    margin-bottom: 22px;
+    margin: 22px 0;
     border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(30, 50, 90, 0.04);
+    box-shadow: 0 3px 15px rgba(30, 50, 90, 0.05);
 }
 
 section h2 {
@@ -190,7 +186,7 @@ section h3 {
     margin-top: 20px;
 }
 
-/* DASHBOARD CARDS */
+/* DASHBOARD */
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -199,7 +195,7 @@ section h3 {
 }
 
 .card {
-    background: #ffffff;
+    background: white;
     border: 1px solid #e8edf5;
     padding: 23px;
     border-radius: 12px;
@@ -209,7 +205,6 @@ section h3 {
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 7px 20px rgba(30, 50, 90, 0.08);
 }
 
 .card-icon {
@@ -236,26 +231,212 @@ section h3 {
 }
 
 /* INPUTS */
-input,
-select {
+input, select {
     max-width: 100%;
     padding: 12px 14px;
     margin: 8px 8px 12px 0;
     border: 1px solid #dfe5ef;
     border-radius: 7px;
     outline: none;
-    background: #ffffff;
+    background: white;
     color: #33415f;
     font-size: 13px;
 }
 
-input:focus,
-select:focus {
+input:focus, select:focus {
     border-color: #3048c5;
     box-shadow: 0 0 0 3px #3048c515;
 }
 
 .form-area {
     display: flex;
-    align-items
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
 
+.form-area input,
+.form-area select {
+    flex: 1;
+    min-width: 160px;
+    margin: 5px 0;
+}
+
+/* BUTTONS */
+button {
+    background: #3156bb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #172554;
+    transform: translateY(-1px);
+}
+
+/* SEARCH */
+#searchStudent {
+    width: 280px;
+    margin-top: 18px;
+}
+
+/* TABLES */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th {
+    background: #edf1fb;
+    color: #425477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    color: #52617b;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+/* ATTENDANCE SUMMARY */
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.summary-card {
+    padding: 20px;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+.summary-card h4 {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.summary-card h2 {
+    color: #3156bb;
+    margin: 10px 0 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8994a9;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        padding: 0 18px 25px;
+    }
+
+    .topbar {
+        margin: 0 -18px 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 12px 20px;
+    }
+
+    .topbar {
+        margin: 0 -12px 20px;
+        padding: 12px;
+    }
+
+    .search-box input {
+        width: 110px;
+    }
+
+    .profile {
+        gap: 8px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .form-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-area input,
+    .form-area select,
+    .form-area button {
+        width: 100%;
+    }
+}
