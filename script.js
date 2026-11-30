@@ -3,7 +3,7 @@
 // COLLEGE MANAGEMENT SYSTEM
 // ===================================
 
-// STUDENT DETAILS WITH SAMPLE MARKS
+// DEFAULT STUDENTS
 
 let defaultStudents = [
     {
@@ -32,19 +32,23 @@ let defaultStudents = [
     }
 ];
 
+// LOAD STUDENTS
+
 let students = JSON.parse(localStorage.getItem("students"));
 
-if (!students) {
+if (!Array.isArray(students)) {
     students = defaultStudents;
     localStorage.setItem("students", JSON.stringify(students));
 }
 
 // SAVE DATA
+
 function saveData() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
 // DISPLAY STUDENTS
+
 function displayStudents() {
 
     let table = document.getElementById("studentTable");
@@ -73,6 +77,7 @@ function displayStudents() {
 }
 
 // ADD STUDENT
+
 function addStudent() {
 
     let name = document.getElementById("name").value.trim();
@@ -110,6 +115,7 @@ function addStudent() {
 }
 
 // DELETE STUDENT
+
 function deleteStudent(index) {
 
     if (confirm("Do you want to delete this student?")) {
@@ -123,13 +129,13 @@ function deleteStudent(index) {
         displayAttendance();
         displayRanks();
         displayReports();
-        updateDashboard();
 
         alert("Student deleted successfully!");
     }
 }
 
 // SEARCH STUDENT
+
 function searchStudent() {
 
     let search = document.getElementById("searchStudent")
@@ -160,11 +166,15 @@ function searchStudent() {
                 </tr>
             `;
         }
+
     });
 }
 
-// DASHBOARD
+// DASHBOARD UPDATE
+
 function updateDashboard() {
+
+    // TOTAL STUDENTS
 
     let total = document.getElementById("total");
 
@@ -172,9 +182,31 @@ function updateDashboard() {
         total.innerText = students.length;
     }
 
+    // TOTAL PRESENT
+
     let present = students.filter(
         s => s.attendance === "Present"
     ).length;
+
+    let totalPresent = document.getElementById("totalPresent");
+
+    if (totalPresent) {
+        totalPresent.innerText = present;
+    }
+
+    // TOTAL ABSENT
+
+    let absent = students.filter(
+        s => s.attendance === "Absent"
+    ).length;
+
+    let totalAbsent = document.getElementById("totalAbsent");
+
+    if (totalAbsent) {
+        totalAbsent.innerText = absent;
+    }
+
+    // ATTENDANCE PERCENTAGE
 
     let percentage = students.length > 0
         ? Math.round((present / students.length) * 100)
@@ -185,6 +217,8 @@ function updateDashboard() {
     if (attendance) {
         attendance.innerText = percentage + "%";
     }
+
+    // TOP STUDENT
 
     let topRank = document.getElementById("topRank");
 
@@ -200,6 +234,7 @@ function updateDashboard() {
 }
 
 // MARKS ENTRY
+
 function enterMarks() {
 
     let reg = document.getElementById("marksReg").value.trim();
@@ -236,6 +271,7 @@ function enterMarks() {
 }
 
 // DISPLAY MARKS
+
 function displayMarks() {
 
     let table = document.getElementById("marksTable");
@@ -257,7 +293,8 @@ function displayMarks() {
     });
 }
 
-// ATTENDANCE
+// MARK ATTENDANCE
+
 function markAttendance() {
 
     let reg = document.getElementById("attendanceReg").value.trim();
@@ -285,6 +322,7 @@ function markAttendance() {
 }
 
 // DISPLAY ATTENDANCE
+
 function displayAttendance() {
 
     let table = document.getElementById("attendanceTable");
@@ -307,6 +345,7 @@ function displayAttendance() {
 }
 
 // STUDENT RANK
+
 function displayRanks() {
 
     let table = document.getElementById("rankTable");
@@ -346,7 +385,8 @@ function displayRanks() {
     });
 }
 
-// REPORTS
+// STUDENT REPORTS
+
 function displayReports() {
 
     let table = document.getElementById("reportTable");
@@ -370,6 +410,7 @@ function displayReports() {
 }
 
 // INITIALIZE APPLICATION
+
 function initializeApp() {
 
     displayStudents();
@@ -382,4 +423,5 @@ function initializeApp() {
 }
 
 // START APPLICATION
+
 initializeApp();
