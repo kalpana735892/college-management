@@ -7,26 +7,57 @@
     <title>College Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="sidebar">
-    <h2>🎓 COLLEGE</h2>
+    <h2>🎓 LMS<span>TICK</span></h2>
 
-    <a href="#dashboard">🏠 Dashboard</a>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#dashboard">▦ Dashboard</a>
     <a href="#students">👨‍🎓 Student Details</a>
-    <a href="#marks">✏️ Marks Entry</a>
-    <a href="#attendance">📋 Attendance</a>
+    <a href="#marks">📝 Marks Entry</a>
+    <a href="#attendance" class="active">📅 Attendance</a>
     <a href="#rank">🏆 Student Rank</a>
     <a href="#reports">📊 Reports</a>
+
+    <p class="menu-title">MANAGEMENT</p>
+    <a href="#students">📚 Academics</a>
+    <a href="#attendance">📋 Attendance Records</a>
+    <a href="#reports">📈 Student Reports</a>
+
+    <div class="sidebar-bottom">
+        <a href="#dashboard">⚙ Settings</a>
+        <a href="#dashboard">↪ Log Out</a>
+    </div>
 </div>
 
 <div class="main-content">
 
-    <header>
-        <h1>College Management System</h1>
-        <p>Welcome to your college dashboard!</p>
+    <header class="topbar">
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search here...">
+        </div>
+
+        <div class="profile">
+            <span>🔔</span>
+            <span>💬</span>
+            <div class="profile-info">
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+            <div class="avatar">K</div>
+        </div>
     </header>
+
+    <div class="page-heading">
+        <div>
+            <h1>College Dashboard</h1>
+            <p>Home / Dashboard</p>
+        </div>
+        <div class="welcome">Welcome Back! 👋</div>
+    </div>
 
     <!-- DASHBOARD -->
     <section id="dashboard">
@@ -34,16 +65,19 @@
 
         <div class="dashboard-cards">
             <div class="card">
+                <div class="card-icon">👨‍🎓</div>
                 <h3>Total Students</h3>
                 <h2 id="total">4</h2>
             </div>
 
             <div class="card">
+                <div class="card-icon">📅</div>
                 <h3>Attendance</h3>
                 <h2 id="attendancePercentage">75%</h2>
             </div>
 
             <div class="card">
+                <div class="card-icon">🏆</div>
                 <h3>Top Student</h3>
                 <h2 id="topRank">Kalpana S</h2>
             </div>
@@ -52,122 +86,148 @@
 
     <!-- STUDENT DETAILS -->
     <section id="students">
-        <h2>👨‍🎓 Student Details</h2>
+        <div class="section-heading">
+            <h2>👨‍🎓 Student Details</h2>
+        </div>
 
-        <input type="text" id="name"
-            placeholder="Enter Student Name">
-
-        <input type="text" id="reg"
-            placeholder="Enter Register Number">
-
-        <button onclick="addStudent()">Add Student</button>
-
-        <br><br>
+        <div class="form-area">
+            <input type="text" id="name" placeholder="Enter Student Name">
+            <input type="text" id="reg" placeholder="Register Number">
+            <button onclick="addStudent()">+ Add Student</button>
+        </div>
 
         <input type="text" id="searchStudent"
-            placeholder="Search Student"
+            placeholder="🔍 Search Student"
             onkeyup="searchStudent()">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Register Number</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="studentTable"></tbody>
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
     </section>
 
     <!-- MARKS ENTRY -->
     <section id="marks">
-        <h2>✏️ Marks Entry</h2>
+        <h2>📝 Marks Entry</h2>
 
-        <input type="text" id="marksReg"
-            placeholder="Enter Register Number">
-
-        <input type="number" id="marksValue"
-            placeholder="Enter Marks (0-100)"
-            min="0" max="100">
-
-        <button onclick="enterMarks()">Save Marks</button>
+        <div class="form-area">
+            <input type="text" id="marksReg"
+                placeholder="Register Number">
+            <input type="number" id="marksValue"
+                placeholder="Enter Marks (0-100)"
+                min="0" max="100">
+            <button onclick="enterMarks()">Save Marks</button>
+        </div>
 
         <h3>Student Marks Details</h3>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Register Number</th>
-                    <th>Marks</th>
-                </tr>
-            </thead>
-            <tbody id="marksTable"></tbody>
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTable"></tbody>
+            </table>
+        </div>
     </section>
 
     <!-- ATTENDANCE -->
     <section id="attendance">
-        <h2>📋 Attendance Management</h2>
+        <h2>📅 Attendance Management</h2>
 
-        <input type="text" id="attendanceReg"
-            placeholder="Enter Register Number">
+        <div class="form-area">
+            <input type="text" id="attendanceReg"
+                placeholder="Register Number">
 
-        <select id="attendanceStatus">
-            <option value="Present">Present</option>
-            <option value="Absent">Absent</option>
-        </select>
+            <select id="attendanceStatus">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
 
-        <button onclick="markAttendance()">Save Attendance</button>
+            <button onclick="markAttendance()">Save Attendance</button>
+        </div>
+
+        <div class="attendance-summary">
+            <div class="summary-card">
+                <h4>Total Present</h4>
+                <h2 id="totalPresent">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h4>Total Absent</h4>
+                <h2 id="totalAbsent">0</h2>
+            </div>
+        </div>
 
         <h3>Attendance Details</h3>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Register Number</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="attendanceTable"></tbody>
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable"></tbody>
+            </table>
+        </div>
     </section>
 
     <!-- STUDENT RANK -->
     <section id="rank">
         <h2>🏆 Student Rank List</h2>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th>Name</th>
-                    <th>Register Number</th>
-                    <th>Marks</th>
-                </tr>
-            </thead>
-            <tbody id="rankTable"></tbody>
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="rankTable"></tbody>
+            </table>
+        </div>
     </section>
 
     <!-- REPORTS -->
     <section id="reports">
         <h2>📊 Student Reports</h2>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Register Number</th>
-                    <th>Marks</th>
-                    <th>Attendance</th>
-                </tr>
-            </thead>
-            <tbody id="reportTable"></tbody>
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Marks</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTable"></tbody>
+            </table>
+        </div>
     </section>
+
+    <footer>
+        <p>© 2026 College Management System | All Rights Reserved</p>
+    </footer>
 
 </div>
 
