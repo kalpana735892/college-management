@@ -4,6 +4,10 @@
 // SCRIPT.JS
 // =================================
 
+// LOGIN DETAILS
+const USERNAME = "kalpana";
+const PASSWORD = "viji@123";
+
 // DEFAULT STUDENT DETAILS
 const defaultStudents = [
     {
@@ -60,14 +64,70 @@ function saveData() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
+// =================================
+// LOGIN
+// =================================
+
+function login(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("loginMessage");
+
+    if (username === USERNAME && password === PASSWORD) {
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("dashboardPage").style.display = "block";
+
+        message.innerText = "";
+
+        initializeApp();
+
+        alert("Login Successful! Welcome to LMS TICK.");
+
+    } else {
+        message.innerText = "Invalid Username or Password!";
+        message.style.color = "red";
+    }
+}
+
+// =================================
+// LOGOUT
+// =================================
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        document.getElementById("dashboardPage").style.display = "none";
+
+        document.getElementById("loginPage").style.display = "flex";
+
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+
+        document.getElementById("loginMessage").innerText = "";
+
+    }
+}
+
+// =================================
 // DISPLAY STUDENTS
+// =================================
+
 function displayStudents() {
+
     const table = document.getElementById("studentTable");
+
     if (!table) return;
 
     table.innerHTML = "";
 
     students.forEach((student, index) => {
+
         table.innerHTML += `
             <tr>
                 <td>${student.name}</td>
@@ -79,14 +139,20 @@ function displayStudents() {
                 </td>
             </tr>
         `;
+
     });
 
     updateDashboard();
 }
 
+// =================================
 // ADD STUDENT
+// =================================
+
 function addStudent() {
+
     const name = document.getElementById("name").value.trim();
+
     const reg = document.getElementById("reg").value.trim();
 
     if (name === "" || reg === "") {
@@ -107,6 +173,7 @@ function addStudent() {
     });
 
     saveData();
+
     initializeApp();
 
     document.getElementById("name").value = "";
@@ -115,21 +182,33 @@ function addStudent() {
     alert("Student added successfully!");
 }
 
+// =================================
 // DELETE STUDENT
+// =================================
+
 function deleteStudent(index) {
+
     if (confirm("Do you want to delete this student?")) {
+
         students.splice(index, 1);
 
         saveData();
+
         initializeApp();
 
         alert("Student deleted successfully!");
+
     }
 }
 
+// =================================
 // SEARCH STUDENT
+// =================================
+
 function searchStudent() {
+
     const searchBox = document.getElementById("searchStudent");
+
     const table = document.getElementById("studentTable");
 
     if (!searchBox || !table) return;
@@ -139,10 +218,12 @@ function searchStudent() {
     table.innerHTML = "";
 
     students.forEach((student, index) => {
+
         if (
             student.name.toLowerCase().includes(search) ||
             student.reg.includes(search)
         ) {
+
             table.innerHTML += `
                 <tr>
                     <td>${student.name}</td>
@@ -154,12 +235,19 @@ function searchStudent() {
                     </td>
                 </tr>
             `;
+
         }
+
     });
+
 }
 
+// =================================
 // UPDATE DASHBOARD
+// =================================
+
 function updateDashboard() {
+
     const total = document.getElementById("total");
 
     if (total) {
@@ -175,9 +263,11 @@ function updateDashboard() {
     ).length;
 
     const totalPresent = document.getElementById("totalPresent");
+
     const totalAbsent = document.getElementById("totalAbsent");
 
     if (totalPresent) totalPresent.innerText = present;
+
     if (totalAbsent) totalAbsent.innerText = absent;
 
     const percentage = students.length > 0
@@ -193,6 +283,7 @@ function updateDashboard() {
     const topRank = document.getElementById("topRank");
 
     if (topRank) {
+
         const sorted = [...students].sort(
             (a, b) => b.marks - a.marks
         );
@@ -200,13 +291,21 @@ function updateDashboard() {
         topRank.innerText = sorted.length > 0
             ? sorted[0].name
             : "--";
+
     }
+
 }
 
+// =================================
 // ENTER MARKS
+// =================================
+
 function enterMarks() {
+
     const reg = document.getElementById("marksReg").value.trim();
+
     const value = document.getElementById("marksValue").value;
+
     const marks = Number(value);
 
     const student = students.find(s => s.reg === reg);
@@ -216,7 +315,12 @@ function enterMarks() {
         return;
     }
 
-    if (value === "" || !Number.isFinite(marks) || marks < 0 || marks > 100) {
+    if (
+        value === "" ||
+        !Number.isFinite(marks) ||
+        marks < 0 ||
+        marks > 100
+    ) {
         alert("Enter marks between 0 and 100!");
         return;
     }
@@ -224,22 +328,31 @@ function enterMarks() {
     student.marks = marks;
 
     saveData();
+
     initializeApp();
 
     document.getElementById("marksReg").value = "";
+
     document.getElementById("marksValue").value = "";
 
     alert("Marks saved successfully!");
+
 }
 
+// =================================
 // DISPLAY MARKS
+// =================================
+
 function displayMarks() {
+
     const table = document.getElementById("marksTable");
+
     if (!table) return;
 
     table.innerHTML = "";
 
     students.forEach(student => {
+
         table.innerHTML += `
             <tr>
                 <td>${student.name}</td>
@@ -247,12 +360,19 @@ function displayMarks() {
                 <td>${student.marks}</td>
             </tr>
         `;
+
     });
+
 }
 
+// =================================
 // MARK ATTENDANCE
+// =================================
+
 function markAttendance() {
+
     const reg = document.getElementById("attendanceReg").value.trim();
+
     const status = document.getElementById("attendanceStatus").value;
 
     const student = students.find(s => s.reg === reg);
@@ -265,21 +385,29 @@ function markAttendance() {
     student.attendance = status;
 
     saveData();
+
     initializeApp();
 
     document.getElementById("attendanceReg").value = "";
 
     alert("Attendance saved successfully!");
+
 }
 
+// =================================
 // DISPLAY ATTENDANCE
+// =================================
+
 function displayAttendance() {
+
     const table = document.getElementById("attendanceTable");
+
     if (!table) return;
 
     table.innerHTML = "";
 
     students.forEach(student => {
+
         table.innerHTML += `
             <tr>
                 <td>${student.name}</td>
@@ -287,12 +415,19 @@ function displayAttendance() {
                 <td>${student.attendance}</td>
             </tr>
         `;
+
     });
+
 }
 
+// =================================
 // DISPLAY STUDENT RANK
+// =================================
+
 function displayRanks() {
+
     const table = document.getElementById("rankTable");
+
     if (!table) return;
 
     const sorted = [...students].sort(
@@ -302,9 +437,11 @@ function displayRanks() {
     table.innerHTML = "";
 
     let previousMarks = null;
+
     let currentRank = 0;
 
     sorted.forEach((student, index) => {
+
         if (student.marks !== previousMarks) {
             currentRank = index + 1;
         }
@@ -323,17 +460,25 @@ function displayRanks() {
                 <td>${student.marks}</td>
             </tr>
         `;
+
     });
+
 }
 
+// =================================
 // DISPLAY REPORTS
+// =================================
+
 function displayReports() {
+
     const table = document.getElementById("reportTable");
+
     if (!table) return;
 
     table.innerHTML = "";
 
     students.forEach(student => {
+
         table.innerHTML += `
             <tr>
                 <td>${student.name}</td>
@@ -342,19 +487,35 @@ function displayReports() {
                 <td>${student.attendance}</td>
             </tr>
         `;
+
     });
+
 }
 
+// =================================
 // INITIALIZE APPLICATION
+// =================================
+
 function initializeApp() {
+
     displayStudents();
+
     displayMarks();
+
     displayAttendance();
+
     displayRanks();
+
     displayReports();
+
     updateDashboard();
+
 }
 
+// =================================
 // START APPLICATION
+// =================================
+
 saveData();
+
 initializeApp();
