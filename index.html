@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LMS TICK - College Management</title>
+    <title>SRI SRNM Polytechnic College, Sattur - College Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,31 +15,25 @@
     <div id="loginPage" class="login-page">
 
         <div class="login-image">
-            <img src="college.image.jpg" alt="Our College">
+            <img src="college.image.jpg" alt="SRI SRNM Polytechnic College">
         </div>
 
         <div class="login-box">
 
-            <h1>🎓 LMS TICK</h1>
-            <h2>College Management System</h2>
+            <h1>🎓 SRI SRNM</h1>
+            <h2>POLYTECHNIC COLLEGE</h2>
+            <h3>SATTUR</h3>
 
+            <p>College Management System</p>
             <p>Welcome Back!</p>
 
             <form onsubmit="login(event)">
 
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Enter Username"
-                    required
-                >
+                <input type="text" id="username"
+                    placeholder="Enter Username" required>
 
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter Password"
-                    required
-                >
+                <input type="password" id="password"
+                    placeholder="Enter Password" required>
 
                 <button type="submit">Login</button>
 
@@ -58,7 +52,9 @@
         <!-- SIDEBAR -->
         <div class="sidebar">
 
-            <h2>🎓 LMS <span>TICK</span></h2>
+            <h2>SRI SRNM</h2>
+            <h3>POLYTECHNIC COLLEGE</h3>
+            <p>SATTUR</p>
 
             <p>MAIN MENU</p>
 
@@ -84,12 +80,9 @@
             <!-- TOPBAR -->
             <div class="topbar">
 
-                <input
-                    type="text"
-                    id="searchStudent"
+                <input type="text" id="searchStudent"
                     placeholder="Search Student Name..."
-                    oninput="searchStudent()"
-                >
+                    oninput="searchStudent()">
 
                 <div class="profile">
                     Admin K
@@ -102,8 +95,9 @@
             <!-- DASHBOARD -->
             <section id="dashboard">
 
-                <h1>College Dashboard</h1>
+                <h1>SRI SRNM Polytechnic College, Sattur</h1>
                 <p>Home / Dashboard</p>
+
                 <h3>Welcome Back! 👋</h3>
                 <h2>Dashboard Overview</h2>
 
@@ -158,6 +152,7 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
+
                         <tbody id="studentTable"></tbody>
                     </table>
 
@@ -177,7 +172,8 @@
                         placeholder="Enter Register Number">
 
                     <input type="number" id="marksValue"
-                        placeholder="Enter Marks" min="0" max="100">
+                        placeholder="Enter Marks"
+                        min="0" max="100">
 
                     <button type="button" onclick="enterMarks()">
                         Save Marks
@@ -195,6 +191,7 @@
                                 <th>Marks</th>
                             </tr>
                         </thead>
+
                         <tbody id="marksTable"></tbody>
                     </table>
 
@@ -248,6 +245,7 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
+
                         <tbody id="attendanceTable"></tbody>
                     </table>
 
@@ -272,6 +270,7 @@
                                 <th>Marks</th>
                             </tr>
                         </thead>
+
                         <tbody id="rankTable"></tbody>
                     </table>
 
@@ -296,6 +295,7 @@
                                 <th>Attendance</th>
                             </tr>
                         </thead>
+
                         <tbody id="reportTable"></tbody>
                     </table>
 
@@ -305,7 +305,7 @@
 
 
             <footer>
-                © 2026 College Management System
+                © 2026 SRI SRNM Polytechnic College, Sattur
             </footer>
 
         </div>
