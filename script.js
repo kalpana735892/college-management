@@ -1,9 +1,9 @@
 
-// =================================
-// SRI SRNM POLYTECHNIC COLLEGE
-// COLLEGE MANAGEMENT SYSTEM
-// SCRIPT.JS
-// =================================
+/* =================================
+   SRI SRNM POLYTECHNIC COLLEGE
+   COLLEGE MANAGEMENT SYSTEM
+   SCRIPT.JS
+================================= */
 
 // LOGIN DETAILS
 const USERNAME = "kalpana";
@@ -91,9 +91,12 @@ function logout() {
     }
 }
 
-// GET AUTOMATIC RANK
+// AUTOMATIC RANK
 function getStudentRanks() {
-    const sorted = [...students].sort((a, b) => b.marks - a.marks);
+    const sorted = [...students].sort(
+        (a, b) => b.marks - a.marks
+    );
+
     const ranks = new Map();
 
     let previousMarks = null;
@@ -155,6 +158,7 @@ function displayStudentCards() {
     students.forEach(student => {
         const rank = ranks.get(student.reg);
         const percentage = student.marks;
+
         const attendanceColor =
             student.attendance === "Present" ? "green" : "red";
 
@@ -202,18 +206,20 @@ function addStudent() {
     const reg = get("reg").value.trim();
 
     if (!name || !reg) {
-        alert("Please enter student name and register number!");
         return;
     }
 
+    // DUPLICATE REGISTER NUMBER
+    // NO POPUP MESSAGE
     if (students.some(s => s.reg === reg)) {
-        alert("Register number already exists!");
+        get("name").value = "";
+        get("reg").value = "";
         return;
     }
 
     students.push({
-        name,
-        reg,
+        name: name,
+        reg: reg,
         marks: 0,
         attendance: "Absent"
     });
@@ -223,20 +229,18 @@ function addStudent() {
 
     get("name").value = "";
     get("reg").value = "";
-
-    alert("Student added successfully!");
 }
 
 // DELETE STUDENT
 function deleteStudent(index) {
-    if (!confirm("Do you want to delete this student?")) return;
+    if (!confirm("Do you want to delete this student?")) {
+        return;
+    }
 
     students.splice(index, 1);
 
     saveData();
     initializeApp();
-
-    alert("Student deleted successfully!");
 }
 
 // SEARCH STUDENT
@@ -287,7 +291,8 @@ function updateDashboard() {
         ? Math.round((present / students.length) * 100)
         : 0;
 
-    get("attendancePercentage").innerText = percentage + "%";
+    get("attendancePercentage").innerText =
+        percentage + "%";
 
     const sorted = [...students].sort(
         (a, b) => b.marks - a.marks
