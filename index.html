@@ -18,6 +18,7 @@
     <div id="loginPage" class="login-page">
 
         <div class="login-box">
+
             <h1>SRI SRNM</h1>
             <h2>Polytechnic College</h2>
             <p>Sattur</p>
@@ -45,6 +46,7 @@
                 <p id="loginMessage"></p>
 
             </form>
+
         </div>
 
     </div>
@@ -55,8 +57,10 @@
 
         <!-- HEADER -->
         <header class="header">
+
             <h1>SRI SRNM Polytechnic College</h1>
             <p>Sattur - College Management System</p>
+
         </header>
 
 
@@ -105,8 +109,10 @@
             </div>
 
             <div class="top-rank">
+
                 <h3>Top Rank Student</h3>
                 <h2 id="topRank">--</h2>
+
             </div>
 
         </section>
@@ -154,7 +160,7 @@
             </div>
 
 
-            <!-- STUDENT TABLE -->
+            <!-- STUDENT LIST -->
             <h3>Student List</h3>
 
             <div class="table-container">
@@ -176,10 +182,29 @@
             </div>
 
 
-            <!-- INDIVIDUAL STUDENT CARDS -->
+            <!-- INDIVIDUAL STUDENT DETAILS TABLE -->
             <h2>Individual Student Details</h2>
 
-            <div id="studentCards" class="student-cards"></div>
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Attendance</th>
+                            <th>Rank</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentDetailsTable"></tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
@@ -253,8 +278,10 @@
                 >
 
                 <select id="attendanceStatus">
+
                     <option value="Present">Present</option>
                     <option value="Absent">Absent</option>
+
                 </select>
 
                 <button type="button" onclick="markAttendance()">
