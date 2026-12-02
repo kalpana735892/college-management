@@ -13,7 +13,7 @@ const PASSWORD = "viji@123";
 const defaultStudents = [
     { name: "Kalpana S", reg: "25582663", marks: 90, attendance: "Present" },
     { name: "Kalaiselvi G", reg: "25582662", marks: 80, attendance: "Present" },
-    { name: "Karthika P", reg: "25582665", marks: 85, attendance: "Absent" },
+    { name: "Karthika P", reg: "25582665", marks: 85, attendance: "Present" },
     { name: "Manimeghalai R", reg: "25582666", marks: 80, attendance: "Present" }
 ];
 
@@ -154,30 +154,43 @@ function displayStudentCards() {
 
     students.forEach(student => {
         const rank = ranks.get(student.reg);
+        const percentage = student.marks;
         const attendanceColor =
             student.attendance === "Present" ? "green" : "red";
 
         container.innerHTML += `
             <div class="student-card">
-                <h2>🎓 ${escapeHTML(student.name)}</h2>
 
-                <p>Register Number:
-                    <strong>${escapeHTML(student.reg)}</strong>
-                </p>
+                <h2>👩‍🎓 ${escapeHTML(student.name)}</h2>
+
+                <h3>${getMedal(rank)} Rank ${rank}</h3>
 
                 <hr>
 
-                <h3>📝 Marks: ${student.marks}/100</h3>
+                <h3>Details</h3>
 
-                <h3>🏆 Rank:
-                    ${getMedal(rank)} ${rank}
-                </h3>
+                <p><strong>Register Number:</strong>
+                    ${escapeHTML(student.reg)}
+                </p>
 
-                <h3>📅 Attendance:
+                <p><strong>Marks:</strong>
+                    ${student.marks} / 100
+                </p>
+
+                <p><strong>Percentage:</strong>
+                    ${percentage}%
+                </p>
+
+                <p><strong>Attendance:</strong>
                     <span style="color:${attendanceColor}">
                         ${student.attendance}
                     </span>
-                </h3>
+                </p>
+
+                <p><strong>Rank:</strong>
+                    ${rank}
+                </p>
+
             </div>
         `;
     });
@@ -297,8 +310,12 @@ function enterMarks() {
         return;
     }
 
-    if (value === "" || !Number.isFinite(marks) ||
-        marks < 0 || marks > 100) {
+    if (
+        value === "" ||
+        !Number.isFinite(marks) ||
+        marks < 0 ||
+        marks > 100
+    ) {
         alert("Enter marks between 0 and 100!");
         return;
     }
