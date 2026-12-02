@@ -146,12 +146,12 @@ function displayStudents() {
     displayStudentCards();
 }
 
-// INDIVIDUAL STUDENT CARDS
+// INDIVIDUAL STUDENT DETAILS TABLE
 function displayStudentCards() {
-    const container = get("studentCards");
-    if (!container) return;
+    const table = get("studentDetailsTable");
+    if (!table) return;
 
-    container.innerHTML = "";
+    table.innerHTML = "";
 
     const ranks = getStudentRanks();
 
@@ -159,43 +159,15 @@ function displayStudentCards() {
         const rank = ranks.get(student.reg);
         const percentage = student.marks;
 
-        const attendanceColor =
-            student.attendance === "Present" ? "green" : "red";
-
-        container.innerHTML += `
-            <div class="student-card">
-
-                <h2>👩‍🎓 ${escapeHTML(student.name)}</h2>
-
-                <h3>${getMedal(rank)} Rank ${rank}</h3>
-
-                <hr>
-
-                <h3>Details</h3>
-
-                <p><strong>Register Number:</strong>
-                    ${escapeHTML(student.reg)}
-                </p>
-
-                <p><strong>Marks:</strong>
-                    ${student.marks} / 100
-                </p>
-
-                <p><strong>Percentage:</strong>
-                    ${percentage}%
-                </p>
-
-                <p><strong>Attendance:</strong>
-                    <span style="color:${attendanceColor}">
-                        ${student.attendance}
-                    </span>
-                </p>
-
-                <p><strong>Rank:</strong>
-                    ${rank}
-                </p>
-
-            </div>
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(student.name)}</td>
+                <td>${escapeHTML(student.reg)}</td>
+                <td>${student.marks} / 100</td>
+                <td>${percentage}%</td>
+                <td>${escapeHTML(student.attendance)}</td>
+                <td>${getMedal(rank)} Rank ${rank}</td>
+            </tr>
         `;
     });
 }
@@ -209,8 +181,7 @@ function addStudent() {
         return;
     }
 
-    // DUPLICATE REGISTER NUMBER
-    // NO POPUP MESSAGE
+    // DUPLICATE REGISTER NUMBER - NO POPUP
     if (students.some(s => s.reg === reg)) {
         get("name").value = "";
         get("reg").value = "";
@@ -247,6 +218,8 @@ function deleteStudent(index) {
 function searchStudent() {
     const search = get("searchStudent").value.toLowerCase();
     const table = get("studentTable");
+
+    if (!table) return;
 
     table.innerHTML = "";
 
@@ -388,7 +361,7 @@ function displayAttendance() {
             <tr>
                 <td>${escapeHTML(student.name)}</td>
                 <td>${escapeHTML(student.reg)}</td>
-                <td>${student.attendance}</td>
+                <td>${escapeHTML(student.attendance)}</td>
             </tr>
         `;
     });
@@ -434,7 +407,7 @@ function displayReports() {
                 <td>${escapeHTML(student.name)}</td>
                 <td>${escapeHTML(student.reg)}</td>
                 <td>${student.marks}</td>
-                <td>${student.attendance}</td>
+                <td>${escapeHTML(student.attendance)}</td>
             </tr>
         `;
     });
