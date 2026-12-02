@@ -5,8 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRI SRNM Polytechnic College, Sattur - College Management</title>
+
+    <title>SRI SRNM Polytechnic College, Sattur</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -14,306 +17,341 @@
     <!-- LOGIN PAGE -->
     <div id="loginPage" class="login-page">
 
-        <div class="login-image">
-            <img src="college.image.jpg" alt="SRI SRNM Polytechnic College">
-        </div>
-
         <div class="login-box">
+            <h1>SRI SRNM</h1>
+            <h2>Polytechnic College</h2>
+            <p>Sattur</p>
 
-            <h1>🎓 SRI SRNM</h1>
-            <h2>POLYTECHNIC COLLEGE</h2>
-            <h3>SATTUR</h3>
-
-            <p>College Management System</p>
-            <p>Welcome Back!</p>
+            <h3>College Management System</h3>
 
             <form onsubmit="login(event)">
 
-                <input type="text" id="username"
-                    placeholder="Enter Username" required>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter Username"
+                    required
+                >
 
-                <input type="password" id="password"
-                    placeholder="Enter Password" required>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required
+                >
 
                 <button type="submit">Login</button>
 
                 <p id="loginMessage"></p>
 
             </form>
-
         </div>
 
     </div>
 
 
-    <!-- COLLEGE DASHBOARD -->
-    <div id="dashboardPage" style="display: none;">
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" style="display:none;">
 
-        <!-- SIDEBAR -->
-        <div class="sidebar">
-
-            <h2>SRI SRNM</h2>
-            <h3>POLYTECHNIC COLLEGE</h3>
-            <p>SATTUR</p>
-
-            <p>MAIN MENU</p>
-
-            <a href="#dashboard">▦ Dashboard</a>
-            <a href="#students">👨‍🎓 Student Details</a>
-            <a href="#marks">📝 Marks Entry</a>
-            <a href="#attendance">📅 Attendance</a>
-            <a href="#rank">🏆 Student Rank</a>
-            <a href="#reports">📊 Reports</a>
-
-            <p>MANAGEMENT</p>
-
-            <a href="#students">📚 Academics</a>
-            <a href="#attendance">📋 Attendance Records</a>
-            <a href="#reports">📈 Student Reports</a>
-
-        </div>
+        <!-- HEADER -->
+        <header class="header">
+            <h1>SRI SRNM Polytechnic College</h1>
+            <p>Sattur - College Management System</p>
+        </header>
 
 
-        <!-- MAIN CONTENT -->
-        <div class="main-content">
+        <!-- NAVIGATION -->
+        <nav class="navbar">
 
-            <!-- TOPBAR -->
-            <div class="topbar">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#students">Student Details</a>
+            <a href="#marks">Marks Entry</a>
+            <a href="#attendance">Attendance</a>
+            <a href="#ranks">Rank List</a>
+            <a href="#reports">Reports</a>
 
-                <input type="text" id="searchStudent"
-                    placeholder="Search Student Name..."
-                    oninput="searchStudent()">
+            <button type="button" onclick="logout()">Logout</button>
 
-                <div class="profile">
-                    Admin K
-                    <button type="button" onclick="logout()">Logout</button>
+        </nav>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Students</h3>
+                    <h2 id="total">0</h2>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Present Students</h3>
+                    <h2 id="totalPresent">0</h2>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Absent Students</h3>
+                    <h2 id="totalAbsent">0</h2>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Attendance Percentage</h3>
+                    <h2 id="attendancePercentage">0%</h2>
                 </div>
 
             </div>
 
+            <div class="top-rank">
+                <h3>Top Rank Student</h3>
+                <h2 id="topRank">--</h2>
+            </div>
 
-            <!-- DASHBOARD -->
-            <section id="dashboard">
+        </section>
 
-                <h1>SRI SRNM Polytechnic College, Sattur</h1>
-                <p>Home / Dashboard</p>
 
-                <h3>Welcome Back! 👋</h3>
-                <h2>Dashboard Overview</h2>
+        <!-- STUDENT DETAILS -->
+        <section id="students" class="section">
 
-                <div class="dashboard-cards">
+            <h2>Student Details</h2>
 
-                    <div class="card">
-                        <h3>👨‍🎓 Total Students</h3>
-                        <p id="total">0</p>
-                    </div>
+            <!-- ADD STUDENT -->
+            <div class="form-container">
 
-                    <div class="card">
-                        <h3>📅 Attendance</h3>
-                        <p id="attendancePercentage">0%</p>
-                    </div>
+                <h3>Add New Student</h3>
 
-                    <div class="card">
-                        <h3>🏆 Top Student</h3>
-                        <p id="topRank">--</p>
-                    </div>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Student Name"
+                >
 
-                </div>
+                <input
+                    type="text"
+                    id="reg"
+                    placeholder="Enter Register Number"
+                >
 
-            </section>
+                <button type="button" onclick="addStudent()">
+                    Add Student
+                </button>
 
+            </div>
 
-            <!-- STUDENT DETAILS -->
-            <section id="students">
 
-                <h2>👨‍🎓 Student Details</h2>
+            <!-- SEARCH STUDENT -->
+            <div class="search-container">
 
-                <div class="form-area">
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search Student Name or Register Number"
+                    oninput="searchStudent()"
+                >
 
-                    <input type="text" id="name"
-                        placeholder="Enter Student Name">
+            </div>
 
-                    <input type="text" id="reg"
-                        placeholder="Enter Register Number">
 
-                    <button type="button" onclick="addStudent()">
-                        + Add Student
-                    </button>
+            <!-- STUDENT TABLE -->
+            <h3>Student List</h3>
 
-                </div>
+            <div class="table-container">
 
-                <div class="table-container">
+                <table>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Register Number</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                        <tbody id="studentTable"></tbody>
-                    </table>
+                    <tbody id="studentTable"></tbody>
 
-                </div>
+                </table>
 
-            </section>
+            </div>
 
 
-            <!-- MARKS ENTRY -->
-            <section id="marks">
+            <!-- INDIVIDUAL STUDENT CARDS -->
+            <h2>Individual Student Details</h2>
 
-                <h2>📝 Marks Entry</h2>
+            <div id="studentCards" class="student-cards"></div>
 
-                <div class="form-area">
+        </section>
 
-                    <input type="text" id="marksReg"
-                        placeholder="Enter Register Number">
 
-                    <input type="number" id="marksValue"
-                        placeholder="Enter Marks"
-                        min="0" max="100">
+        <!-- MARKS ENTRY -->
+        <section id="marks" class="section">
 
-                    <button type="button" onclick="enterMarks()">
-                        Save Marks
-                    </button>
+            <h2>Marks Entry</h2>
 
-                </div>
+            <div class="form-container">
 
-                <div class="table-container">
+                <h3>Enter Student Marks</h3>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Register Number</th>
-                                <th>Marks</th>
-                            </tr>
-                        </thead>
+                <input
+                    type="text"
+                    id="marksReg"
+                    placeholder="Enter Register Number"
+                >
 
-                        <tbody id="marksTable"></tbody>
-                    </table>
+                <input
+                    type="number"
+                    id="marksValue"
+                    placeholder="Enter Marks (0 - 100)"
+                    min="0"
+                    max="100"
+                >
 
-                </div>
+                <button type="button" onclick="enterMarks()">
+                    Save Marks
+                </button>
 
-            </section>
+            </div>
 
 
-            <!-- ATTENDANCE -->
-            <section id="attendance">
+            <h3>Student Marks List</h3>
 
-                <h2>📅 Attendance Management</h2>
+            <div class="table-container">
 
-                <div class="form-area">
+                <table>
 
-                    <input type="text" id="attendanceReg"
-                        placeholder="Enter Register Number">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
 
-                    <select id="attendanceStatus">
-                        <option value="Present">Present</option>
-                        <option value="Absent">Absent</option>
-                    </select>
+                    <tbody id="marksTable"></tbody>
 
-                    <button type="button" onclick="markAttendance()">
-                        Save Attendance
-                    </button>
+                </table>
 
-                </div>
+            </div>
 
-                <div class="attendance-summary">
+        </section>
 
-                    <div class="summary-card">
-                        <h3>Total Present</h3>
-                        <p id="totalPresent">0</p>
-                    </div>
 
-                    <div class="summary-card">
-                        <h3>Total Absent</h3>
-                        <p id="totalAbsent">0</p>
-                    </div>
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="section">
 
-                </div>
+            <h2>Attendance Management</h2>
 
-                <div class="table-container">
+            <div class="form-container">
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Register Number</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
+                <h3>Mark Attendance</h3>
 
-                        <tbody id="attendanceTable"></tbody>
-                    </table>
+                <input
+                    type="text"
+                    id="attendanceReg"
+                    placeholder="Enter Register Number"
+                >
 
-                </div>
+                <select id="attendanceStatus">
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
 
-            </section>
+                <button type="button" onclick="markAttendance()">
+                    Save Attendance
+                </button>
 
+            </div>
 
-            <!-- STUDENT RANK -->
-            <section id="rank">
 
-                <h2>🏆 Student Rank List</h2>
+            <h3>Attendance List</h3>
 
-                <div class="table-container">
+            <div class="table-container">
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Rank</th>
-                                <th>Name</th>
-                                <th>Register Number</th>
-                                <th>Marks</th>
-                            </tr>
-                        </thead>
+                <table>
 
-                        <tbody id="rankTable"></tbody>
-                    </table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
 
-                </div>
+                    <tbody id="attendanceTable"></tbody>
 
-            </section>
+                </table>
 
+            </div>
 
-            <!-- REPORTS -->
-            <section id="reports">
+        </section>
 
-                <h2>📊 Student Reports</h2>
 
-                <div class="table-container">
+        <!-- RANK LIST -->
+        <section id="ranks" class="section">
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Register Number</th>
-                                <th>Marks</th>
-                                <th>Attendance</th>
-                            </tr>
-                        </thead>
+            <h2>Student Rank List</h2>
 
-                        <tbody id="reportTable"></tbody>
-                    </table>
+            <div class="table-container">
 
-                </div>
+                <table>
 
-            </section>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
 
+                    <tbody id="rankTable"></tbody>
 
-            <footer>
-                © 2026 SRI SRNM Polytechnic College, Sattur
-            </footer>
+                </table>
 
-        </div>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="section">
+
+            <h2>Student Reports</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>Marks</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                © 2026 SRI SRNM Polytechnic College, Sattur.
+                All Rights Reserved.
+            </p>
+
+        </footer>
 
     </div>
-
-
-    <script src="script.js"></script>
 
 </body>
 </html>
