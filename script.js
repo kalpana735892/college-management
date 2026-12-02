@@ -93,10 +93,7 @@ function logout() {
 
 // AUTOMATIC RANK
 function getStudentRanks() {
-    const sorted = [...students].sort(
-        (a, b) => b.marks - a.marks
-    );
-
+    const sorted = [...students].sort((a, b) => b.marks - a.marks);
     const ranks = new Map();
 
     let previousMarks = null;
@@ -146,29 +143,85 @@ function displayStudents() {
     displayStudentCards();
 }
 
-// INDIVIDUAL STUDENT DETAILS TABLE
+// INDIVIDUAL STUDENT CARDS
 function displayStudentCards() {
-    const table = get("studentDetailsTable");
-    if (!table) return;
+    const container = get("studentCards");
+    if (!container) return;
 
-    table.innerHTML = "";
+    container.innerHTML = "";
 
     const ranks = getStudentRanks();
 
     students.forEach(student => {
         const rank = ranks.get(student.reg);
-        const percentage = student.marks;
 
-        table.innerHTML += `
-            <tr>
-                <td>${escapeHTML(student.name)}</td>
-                <td>${escapeHTML(student.reg)}</td>
-                <td>${student.marks} / 100</td>
-                <td>${percentage}%</td>
-                <td>${escapeHTML(student.attendance)}</td>
-                <td>${getMedal(rank)} Rank ${rank}</td>
-            </tr>
+        const card = document.createElement("div");
+
+        card.style.cssText = `
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+            border-left: 5px solid #2563eb;
         `;
+
+        card.innerHTML = `
+            <h3 style="color:#1e3a8a; margin-bottom:15px;">
+                👨‍🎓 ${escapeHTML(student.name)}
+            </h3>
+
+            <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        Register Number
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        <b>${escapeHTML(student.reg)}</b>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        Marks
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        <b>${student.marks} / 100</b>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        Percentage
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        <b>${student.marks}%</b>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        Attendance
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        <b style="color:${student.attendance === "Present" ? "green" : "red"};">
+                            ${escapeHTML(student.attendance)}
+                        </b>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:10px;">
+                        Rank
+                    </td>
+                    <td style="padding:10px;">
+                        <b>${getMedal(rank)} Rank ${rank}</b>
+                    </td>
+                </tr>
+            </table>
+        `;
+
+        container.appendChild(card);
     });
 }
 
@@ -178,13 +231,12 @@ function addStudent() {
     const reg = get("reg").value.trim();
 
     if (!name || !reg) {
+        alert("Enter Student Name and Register Number!");
         return;
     }
 
-    // DUPLICATE REGISTER NUMBER - NO POPUP
     if (students.some(s => s.reg === reg)) {
-        get("name").value = "";
-        get("reg").value = "";
+        alert("Register Number already exists!");
         return;
     }
 
@@ -204,9 +256,7 @@ function addStudent() {
 
 // DELETE STUDENT
 function deleteStudent(index) {
-    if (!confirm("Do you want to delete this student?")) {
-        return;
-    }
+    if (!confirm("Do you want to delete this student?")) return;
 
     students.splice(index, 1);
 
@@ -257,22 +307,22 @@ function updateDashboard() {
         s => s.attendance === "Absent"
     ).length;
 
-    get("totalPresent").innerText = present;
-    get("totalAbsent").innerText = absent;
+    if (get("totalPresent")) get("totalPresent").innerText = present;
+    if (get("totalAbsent")) get("totalAbsent").innerText = absent;
 
     const percentage = students.length
         ? Math.round((present / students.length) * 100)
         : 0;
 
-    get("attendancePercentage").innerText =
-        percentage + "%";
+    if (get("attendancePercentage")) {
+        get("attendancePercentage").innerText = percentage + "%";
+    }
 
-    const sorted = [...students].sort(
-        (a, b) => b.marks - a.marks
-    );
+    const sorted = [...students].sort((a, b) => b.marks - a.marks);
 
-    get("topRank").innerText =
-        sorted.length ? sorted[0].name : "--";
+    if (get("topRank")) {
+        get("topRank").innerText = sorted.length ? sorted[0].name : "--";
+    }
 }
 
 // ENTER MARKS
@@ -288,12 +338,7 @@ function enterMarks() {
         return;
     }
 
-    if (
-        value === "" ||
-        !Number.isFinite(marks) ||
-        marks < 0 ||
-        marks > 100
-    ) {
+    if (value === "" || !Number.isFinite(marks) || marks < 0 || marks > 100) {
         alert("Enter marks between 0 and 100!");
         return;
     }
@@ -339,6 +384,11 @@ function markAttendance() {
         return;
     }
 
+    if (!["Present", "Absent"].includes(status)) {
+        alert("Select a valid attendance status!");
+        return;
+    }
+
     student.attendance = status;
 
     saveData();
@@ -374,10 +424,7 @@ function displayRanks() {
 
     table.innerHTML = "";
 
-    const sorted = [...students].sort(
-        (a, b) => b.marks - a.marks
-    );
-
+    const sorted = [...students].sort((a, b) => b.marks - a.marks);
     const ranks = getStudentRanks();
 
     sorted.forEach(student => {
